@@ -10,8 +10,22 @@ import { createServer as createViteServer } from 'vite';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = Number(process.env.PORT) || 3000;
+function parseCliFlag(flag: string): string | undefined {
+  const args = process.argv.slice(2);
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === flag && args[i + 1]) return args[i + 1];
+    if (arg.startsWith(`${flag}=`)) return arg.slice(flag.length + 1);
+  }
+  return undefined;
+}
+
 const IS_PROD = process.env.NODE_ENV === 'production';
+const PORT =
+  Number(parseCliFlag('--port')) ||
+  (IS_PROD ? Number(process.env.PORT) : 0) ||
+  3000;
+const HOST = parseCliFlag('--host') || '0.0.0.0';
 const ENQUIRY_TO_EMAIL = process.env.ENQUIRY_TO_EMAIL?.trim() || 'yiskabltd@gmail.com';
 const SIGNING_SECRET =
   process.env.ENQUIRY_SIGNING_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
@@ -298,8 +312,8 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Yiskab server listening on http://localhost:${PORT}`);
+  app.listen(PORT, HOST, () => {
+    console.log(`Yiskab server listening on http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
   });
 }
 
