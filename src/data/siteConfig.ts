@@ -1,5 +1,8 @@
 export type PageId = 'home' | 'about' | 'catalog' | 'contact';
 
+/** Flip to true once product photos and final PDF catalogs are ready to publish. */
+export const SHOW_CATALOG_PAGE = false;
+
 export const SITE_CONFIG = {
   companyName: 'Yiskab Distinctive Nigeria Limited',
   shortName: 'Yiskab',
@@ -19,7 +22,7 @@ export const SITE_CONFIG = {
     home: {
       title: 'Yiskab Distinctive Nigeria Limited – Stainless Steel Fabrication',
       description:
-        'Custom stainless steel fabrication of hygienic storage and mixing tanks, homogenizers, pipelines, and furniture in Lagos, Nigeria. View catalogs or contact Yiskab.',
+        'Custom stainless steel fabrication of hygienic storage and mixing tanks, homogenizers, pipelines, and furniture in Lagos, Nigeria. Send an enquiry or contact Yiskab.',
     },
     about: {
       title: 'About Yiskab Distinctive Nigeria Limited – Capabilities & Quality',

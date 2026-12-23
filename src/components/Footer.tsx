@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
-import { SITE_CONFIG, type PageId } from '../data/siteConfig';
+import { SITE_CONFIG, SHOW_CATALOG_PAGE, type PageId } from '../data/siteConfig';
 import { YiskabLogo } from './YiskabLogo';
 
 interface FooterProps {
@@ -57,15 +57,17 @@ export function Footer({ onNavigate }: FooterProps) {
                   About Us
                 </a>
               </li>
-              <li>
-                <a
-                  href="#catalog"
-                  onClick={(e) => handleLink(e, 'catalog')}
-                  className="text-slate-300 hover:text-white transition-colors"
-                >
-                  Products &amp; Catalog
-                </a>
-              </li>
+              {SHOW_CATALOG_PAGE && (
+                <li>
+                  <a
+                    href="#catalog"
+                    onClick={(e) => handleLink(e, 'catalog')}
+                    className="text-slate-300 hover:text-white transition-colors"
+                  >
+                    Products &amp; Catalog
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href="#contact"

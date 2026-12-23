@@ -208,7 +208,7 @@ export function ContactPage({
     const combinedMessage = buildCombinedMessage();
     if (combinedMessage.length < 10) {
       setFormError(
-        'Please describe your enquiry or add items from the catalog (at least 10 characters).'
+        'Please describe your enquiry or add specifications using the Spec Builder (at least 10 characters).'
       );
       return;
     }

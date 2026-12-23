@@ -6,6 +6,7 @@ import {
   CAPABILITIES,
   QUALITY_PRACTICES,
   SITE_CONFIG,
+  SHOW_CATALOG_PAGE,
   type PageId,
 } from '../data/siteConfig';
 
@@ -63,10 +64,16 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <div className="pt-4 border-t border-steel-200">
                   <button
                     type="button"
-                    onClick={() => onNavigate('catalog')}
+                    onClick={() =>
+                      onNavigate(SHOW_CATALOG_PAGE ? 'catalog' : 'contact')
+                    }
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-red hover:text-brand-red-dark transition-colors whitespace-nowrap"
                   >
-                    <span>Explore our product catalog</span>
+                    <span>
+                      {SHOW_CATALOG_PAGE
+                        ? 'Explore our product catalog'
+                        : 'Send an enquiry'}
+                    </span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>

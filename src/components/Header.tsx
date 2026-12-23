@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { SITE_CONFIG, type PageId } from '../data/siteConfig';
+import { SITE_CONFIG, SHOW_CATALOG_PAGE, type PageId } from '../data/siteConfig';
 import { YiskabLogo } from './YiskabLogo';
 
 interface HeaderProps {
@@ -8,12 +8,16 @@ interface HeaderProps {
   onNavigate: (page: PageId) => void;
 }
 
-const NAV_ITEMS: { id: PageId; label: string }[] = [
+const ALL_NAV_ITEMS: { id: PageId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'catalog', label: 'Catalog' },
   { id: 'contact', label: 'Contact' },
 ];
+
+const NAV_ITEMS = SHOW_CATALOG_PAGE
+  ? ALL_NAV_ITEMS
+  : ALL_NAV_ITEMS.filter((item) => item.id !== 'catalog');
 
 export function Header({ activePage, onNavigate }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);

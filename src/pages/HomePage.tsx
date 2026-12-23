@@ -5,17 +5,24 @@ import {
   PRODUCTS,
   type ProductCategoryId,
 } from '../data/products';
-import { INDUSTRIES_SERVED, SITE_CONFIG, type PageId } from '../data/siteConfig';
+import {
+  INDUSTRIES_SERVED,
+  SITE_CONFIG,
+  SHOW_CATALOG_PAGE,
+  type PageId,
+} from '../data/siteConfig';
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
   onOpenCatalogCategory: (category: ProductCategoryId) => void;
+  onEnquireAbout: (categoryLabel: string) => void;
   onOpenSpecBuilder: () => void;
 }
 
 export function HomePage({
   onNavigate,
   onOpenCatalogCategory,
+  onEnquireAbout,
   onOpenSpecBuilder,
 }: HomePageProps) {
   const heroTankCad = PRODUCTS.find((p) => p.id === 'agitated-mixing-tank-cad')!;
@@ -47,10 +54,16 @@ export function HomePage({
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
-                  onClick={() => onOpenCatalogCategory('all')}
+                  onClick={() =>
+                    SHOW_CATALOG_PAGE
+                      ? onOpenCatalogCategory('all')
+                      : onNavigate('contact')
+                  }
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-sm font-semibold text-white bg-brand-red rounded-md hover:bg-brand-red-dark active:scale-[0.99] transition-all whitespace-nowrap"
                 >
-                  <span>View Catalog</span>
+                  <span>
+                    {SHOW_CATALOG_PAGE ? 'View Catalog' : 'Send an Enquiry'}
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <a
@@ -92,9 +105,17 @@ export function HomePage({
             <div className="lg:col-span-5 animate-enter-delay-1 flex flex-col">
               <button
                 type="button"
-                onClick={() => onOpenCatalogCategory('tanks')}
+                onClick={() =>
+                  SHOW_CATALOG_PAGE
+                    ? onOpenCatalogCategory('tanks')
+                    : onEnquireAbout('Storage & Mixing Tanks')
+                }
                 className="group flex-1 text-left rounded-lg overflow-hidden border border-steel-200 bg-white flex flex-col hover:border-navy-700/40 transition-colors"
-                aria-label="Explore mixing tank CAD drawings in catalog"
+                aria-label={
+                  SHOW_CATALOG_PAGE
+                    ? 'Explore mixing tank CAD drawings in catalog'
+                    : 'Request a quote for agitated mixing tanks'
+                }
               >
                 <MediaFrame
                   src={heroTankCad.image}
@@ -132,10 +153,18 @@ export function HomePage({
             </div>
             <button
               type="button"
-              onClick={() => onOpenCatalogCategory('all')}
+              onClick={() =>
+                SHOW_CATALOG_PAGE
+                  ? onOpenCatalogCategory('all')
+                  : onOpenSpecBuilder()
+              }
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-red hover:text-brand-red-dark transition-colors self-start sm:self-auto whitespace-nowrap"
             >
-              <span>Browse full catalog</span>
+              <span>
+                {SHOW_CATALOG_PAGE
+                  ? 'Browse full catalog'
+                  : 'Custom Spec Builder'}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -167,10 +196,16 @@ export function HomePage({
                 </div>
                 <button
                   type="button"
-                  onClick={() => onOpenCatalogCategory('tanks')}
+                  onClick={() =>
+                    SHOW_CATALOG_PAGE
+                      ? onOpenCatalogCategory('tanks')
+                      : onEnquireAbout('Storage & Mixing Tanks')
+                  }
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-red hover:text-brand-red-dark transition-colors self-start whitespace-nowrap"
                 >
-                  <span>View tanks</span>
+                  <span>
+                    {SHOW_CATALOG_PAGE ? 'View tanks' : 'Request a quote'}
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -201,10 +236,16 @@ export function HomePage({
                 </div>
                 <button
                   type="button"
-                  onClick={() => onOpenCatalogCategory('homogenizers')}
+                  onClick={() =>
+                    SHOW_CATALOG_PAGE
+                      ? onOpenCatalogCategory('homogenizers')
+                      : onEnquireAbout('Homogenizers')
+                  }
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-red hover:text-brand-red-dark transition-colors self-start whitespace-nowrap"
                 >
-                  <span>View homogenizers</span>
+                  <span>
+                    {SHOW_CATALOG_PAGE ? 'View homogenizers' : 'Request a quote'}
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -235,10 +276,16 @@ export function HomePage({
                 </div>
                 <button
                   type="button"
-                  onClick={() => onOpenCatalogCategory('furniture')}
+                  onClick={() =>
+                    SHOW_CATALOG_PAGE
+                      ? onOpenCatalogCategory('furniture')
+                      : onEnquireAbout('Stainless Furniture')
+                  }
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-red hover:text-brand-red-dark transition-colors self-start whitespace-nowrap"
                 >
-                  <span>View furniture</span>
+                  <span>
+                    {SHOW_CATALOG_PAGE ? 'View furniture' : 'Request a quote'}
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -269,10 +316,18 @@ export function HomePage({
                 </div>
                 <button
                   type="button"
-                  onClick={() => onOpenCatalogCategory('pipelines')}
+                  onClick={() =>
+                    SHOW_CATALOG_PAGE
+                      ? onOpenCatalogCategory('pipelines')
+                      : onEnquireAbout('Pipelines & Hoods')
+                  }
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-red hover:text-brand-red-dark transition-colors self-start whitespace-nowrap"
                 >
-                  <span>View pipelines &amp; hoods</span>
+                  <span>
+                    {SHOW_CATALOG_PAGE
+                      ? 'View pipelines & hoods'
+                      : 'Request a quote'}
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

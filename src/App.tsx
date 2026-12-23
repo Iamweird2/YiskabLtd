@@ -6,7 +6,7 @@ import { MobileActionBar } from './components/MobileActionBar';
 import { SpecBuilderModal } from './components/SpecBuilderModal';
 import { EnquiryListProvider } from './context/EnquiryListContext';
 import type { ProductCategoryId } from './data/products';
-import { SITE_CONFIG, type PageId } from './data/siteConfig';
+import { SITE_CONFIG, SHOW_CATALOG_PAGE, type PageId } from './data/siteConfig';
 import { AboutPage } from './pages/AboutPage';
 import { CatalogPage } from './pages/CatalogPage';
 import { ContactPage } from './pages/ContactPage';
@@ -14,8 +14,11 @@ import { HomePage } from './pages/HomePage';
 
 function parseHashPage(): PageId {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-  if (hash === 'about' || hash === 'catalog' || hash === 'contact' || hash === 'home') {
+  if (hash === 'about' || hash === 'contact' || hash === 'home') {
     return hash;
+  }
+  if (SHOW_CATALOG_PAGE && hash === 'catalog') {
+    return 'catalog';
   }
   return 'home';
 }
@@ -62,21 +65,38 @@ export default function App() {
   }, [activePage]);
 
   const navigate = (page: PageId) => {
-    setActivePage(page);
-    if (window.location.hash !== `#${page}`) {
-      window.location.hash = `#${page}`;
+    const targetPage: PageId =
+      page === 'catalog' && !SHOW_CATALOG_PAGE ? 'home' : page;
+    setActivePage(targetPage);
+    if (window.location.hash !== `#${targetPage}`) {
+      window.location.hash = `#${targetPage}`;
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const openCatalogCategory = (category: ProductCategoryId) => {
-    setCatalogCategory(category);
-    navigate('catalog');
   };
 
   const enquireAbout = (categoryLabel: string) => {
     setEnquiryCategory(categoryLabel);
     navigate('contact');
+  };
+
+  const openCatalogCategory = (category: ProductCategoryId) => {
+    if (!SHOW_CATALOG_PAGE) {
+      const labelMap: Partial<Record<ProductCategoryId, string>> = {
+        tanks: 'Storage & Mixing Tanks',
+        homogenizers: 'Homogenizers',
+        pipelines: 'Pipelines & Hoods',
+        furniture: 'Stainless Furniture',
+      };
+      const label = labelMap[category];
+      if (label) {
+        enquireAbout(label);
+      } else {
+        navigate('contact');
+      }
+      return;
+    }
+    setCatalogCategory(category);
+    navigate('catalog');
   };
 
   return (
@@ -89,11 +109,12 @@ export default function App() {
             <HomePage
               onNavigate={navigate}
               onOpenCatalogCategory={openCatalogCategory}
+              onEnquireAbout={enquireAbout}
               onOpenSpecBuilder={() => setSpecBuilderOpen(true)}
             />
           )}
           {activePage === 'about' && <AboutPage onNavigate={navigate} />}
-          {activePage === 'catalog' && (
+          {SHOW_CATALOG_PAGE && activePage === 'catalog' && (
             <CatalogPage
               selectedCategory={catalogCategory}
               onCategoryChange={setCatalogCategory}

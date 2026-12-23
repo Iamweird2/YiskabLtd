@@ -33,6 +33,7 @@ jobs:
       - name: Build static site for GitHub Pages
         env:
           GITHUB_PAGES: "true"
+          VITE_FORMSPREE_URL: ${{ vars.VITE_FORMSPREE_URL }}
         run: bun run build
 
       - name: Upload Pages artifact
