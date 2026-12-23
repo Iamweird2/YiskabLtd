@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Company letterhead palette: white, deep blue, and authoritative red */
+  --color-navy-950: #071427;
+  --color-navy-900: #0B1F3A;
+  --color-navy-800: #13315C;
+  --color-navy-700: #1B4379;
+
+  --color-brand-red: #B91C1C;
+  --color-brand-red-dark: #991B1B;
+  --color-brand-red-soft: #FEF2F2;
+  --color-brand-red-border: #FECACA;
+
+  --color-steel-50: #F4F6F9;
+  --color-steel-100: #E9EEF4;
+  --color-steel-200: #D5DEE8;
+  --color-steel-300: #B4C2D1;
+  --color-steel-500: #5A6B7F;
+  --color-steel-600: #415165;
+  --color-steel-700: #2C3A4C;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B91C1C;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle engineering drafting grid used exclusively inside photo placeholder slots */
+.drafting-grid {
+  background-color: #F4F6F9;
+  background-image:
+    linear-gradient(to right, rgba(11, 31, 58, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 58, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle compositor-only entrance transitions */
+@keyframes surfaceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: surfaceEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-enter-delay-1 {
+  animation: surfaceEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.animate-enter-delay-2 {
+  animation: surfaceEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-enter,
+  .animate-enter-delay-1,
+  .animate-enter-delay-2 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
